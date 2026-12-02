@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Micten – verified technicians for home repairs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--sf:#F7F8FB;--ink:#161B2E;--mut:#667085;--ln:#E7EAF0;--btn:#2457F5;--bi:#fff;--tint:#EEF3FF;--tl:#0B7F74;--tli:#fff;--tlt:#E3F5F2;--amk:#9A5B00;--amt:#FFF3D6;--ok:#1B7F52;--er:#B3261E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1220;--sf:#161C2E;--ink:#EDF0F7;--mut:#9AA4B8;--ln:#252C42;--btn:#6E92FF;--bi:#0E1220;--tint:#1B2547;--tl:#2CC4B3;--tli:#0E1220;--tlt:#12302F;--amk:#FFC857;--amt:#33290F;--ok:#4FD08F;--er:#FF8A80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1220;--sf:#161C2E;--ink:#EDF0F7;--mut:#9AA4B8;--ln:#252C42;--btn:#6E92FF;--bi:#0E1220;--tint:#1B2547;--tl:#2CC4B3;--tli:#0E1220;--tlt:#12302F;--amk:#FFC857;--amt:#33290F;--ok:#4FD08F;--er:#FF8A80;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Hind,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",Hind,system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--ln)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-size:1.6rem;font-weight:800;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:12px;height:12px;background:var(--btn);border-radius:50%;display:inline-block}
+header nav a{color:var(--mut);text-decoration:none;margin-left:20px;font-weight:500}
+header nav a:hover{color:var(--ink)}
+.hero{display:grid;gap:36px;padding:44px 0 56px;align-items:start}
+@media(min-width:880px){.hero{grid-template-columns:1fr 1fr;gap:56px;padding-top:64px}}
+.band{background:var(--tint)}h1{font-size:clamp(2.2rem,5.4vw,3.4rem);font-weight:600;letter-spacing:-.025em}
+.lead{color:var(--mut);font-size:1.15rem;max-width:34em;margin:18px 0 22px}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.facts li{padding-left:28px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border-left:2px solid var(--btn);border-bottom:2px solid var(--btn);transform:rotate(-45deg)}
+.panel{background:var(--bg);border:1px solid var(--ln);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(36,87,245,.35)}.panel input,.panel select,.panel textarea,.panel .chips label,.panel .msg{background:var(--sf)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--ln)}
+.tabs button{font:600 1rem Hind,sans-serif;padding:16px 8px;border:0;background:transparent;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--btn);border-bottom-color:var(--btn)}.tabs button[data-role="t"][aria-selected="true"]{color:var(--tl);border-bottom-color:var(--tl)}
+.pane{padding:22px}
+.pane[hidden]{display:none}
+.pane h2{font-size:1.4rem;margin-bottom:4px}
+.sub{color:var(--mut);margin:0 0 16px;font-size:.95rem}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:68px;resize:vertical}
+.row{display:grid;gap:0 12px}
+@media(min-width:520px){.row{grid-template-columns:1fr 1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips label{margin:0;font-weight:500;display:flex;align-items:center;gap:6px;border:1px solid var(--ln);border-radius:99px;padding:6px 12px;background:var(--bg);cursor:pointer}
+.chips input{width:auto}.panel .chips label:has(input:checked){background:var(--tint);color:var(--btn);border-color:var(--btn)}
+.btn{display:inline-block;margin-top:18px;width:100%;font:600 1.05rem Hind,sans-serif;padding:13px 18px;border:0;border-radius:10px;background:var(--btn);color:var(--bi);cursor:pointer}
+.btn.sm{width:auto;margin:0;padding:8px 14px;font-size:.92rem}.btn.sm,#tf .btn{background:var(--tl);color:var(--tli)}
+.btn:disabled{opacity:.55;cursor:default}.btn:not(:disabled):hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+.msg{margin-top:14px;padding:12px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);font-size:.95rem}
+.msg[hidden]{display:none}
+.msg.ok{border-color:var(--ok)}.msg.bad{border-color:var(--er);color:var(--er)}
+.jobs{margin-top:22px;border-top:1px solid var(--ln);padding-top:16px}
+.jobs h3{font-size:1.1rem;margin-bottom:10px}
+.job{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.job small{display:block;color:var(--mut)}
+section.blk{padding:72px 0;border-top:1px solid var(--ln)}#how{background:var(--sf)}#fees{background:var(--tlt);border-color:transparent}
+section.blk h2{font-size:clamp(1.7rem,3.6vw,2.2rem);font-weight:600;letter-spacing:-.02em;margin-bottom:8px}
+.price{list-style:none;padding:0;margin:20px 0 0;max-width:640px}
+.price li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--ln)}
+.price b{white-space:nowrap;color:var(--btn)}
+.steps{display:grid;gap:20px;margin:24px 0 0;padding:0;list-style:none;counter-reset:s}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:s;border-top:2px solid var(--c);padding-top:18px}.steps li:nth-child(1){--c:var(--btn);--ct:var(--tint)}.steps li:nth-child(2){--c:var(--tl);--ct:var(--tlt)}.steps li:nth-child(3){--c:var(--amk);--ct:var(--amt)}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ct);color:var(--c);font:600 1rem "Bricolage Grotesque",Hind,sans-serif;margin-bottom:10px}
+.steps h3{font-size:1.15rem;margin-bottom:4px}
+.steps p{margin:0;color:var(--mut)}
+.calc{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:22px;margin-top:22px;max-width:520px}
+.out{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--ln)}
+.out:last-child{border:0}#ck{font-size:1.25rem;color:var(--tl)}#fees .calc{background:var(--bg)}
+footer{background:var(--sf);border-top:1px solid var(--ln);padding:32px 0;color:var(--mut);font-size:.92rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#top"><i></i>Micten</a><nav><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#fees">Technician fees</a></nav></div></header>
+
+<main id="top">
+<div class="band"><div class="wrap hero">
+  <div>
+    <h1>A verified technician at your door, with the price agreed first.</h1>
+    <p class="lead">AC, fridge, washing machine, geyser. Book in a minute, pay by cash, eSewa or Khalti.</p>
+    <ul class="facts">
+      <li>Every technician is ID-checked and rated by customers</li>
+      <li>You get a quotation before any work starts</li>
+      <li>Free re-visit if the same problem comes back</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-role="c" aria-selected="true">I need a technician</button>
+      <button role="tab" data-role="t" aria-selected="false">I’m a technician</button>
+    </div>
+
+    <div class="pane" id="cust" role="tabpanel">
+      <h2>Book a technician</h2>
+      <p class="sub">No sign-up needed. We call you to confirm.</p>
+      <form id="bf" novalidate>
+        <label for="svc">What needs fixing?</label>
+        <select id="svc" name="svc">
+          <option data-p="1500">AC servicing – from Rs 1,500</option>
+          <option data-p="2500">AC gas refill / repair – from Rs 2,500</option>
+          <option data-p="1200">Fridge repair – from Rs 1,200</option>
+          <option data-p="1000">Washing machine repair – from Rs 1,000</option>
+          <option data-p="800">Geyser repair – from Rs 800</option>
+          <option data-p="0">Other appliance – quotation after visit</option>
+        </select>
+        <label for="pb">Describe the problem</label>
+        <textarea id="pb" name="pb" placeholder="e.g. AC is running but not cooling"></textarea>
+        <div class="row">
+          <div><label for="ar">Your area</label><input id="ar" name="ar" required placeholder="Ward, tole or landmark"></div>
+          <div><label for="ph">Mobile number</label><input id="ph" name="ph" inputmode="numeric" maxlength="10" required placeholder="98XXXXXXXX"></div>
+        </div>
+        <div class="row">
+          <div><label for="wn">When?</label><select id="wn" name="wn"><option>Today</option><option>Tomorrow morning</option><option>Tomorrow afternoon</option></select></div>
+          <div><label for="py">Pay by</label><select id="py" name="py"><option>Cash</option><option>eSewa</option><option>Khalti</option></select></div>
+        </div>
+        <button class="btn" type="submit">Request a technician</button>
+      </form>
+      <div class="msg" id="cm" hidden></div>
+    </div>
+
+    <div class="pane" id="tech" role="tabpanel" hidden>
+      <h2>Get steady repair jobs</h2>
+      <p class="sub">Free to join. Micten takes 10% of each completed job. 0% for the first 2 months.</p>
+      <form id="tf" novalidate>
+        <div class="row">
+          <div><label for="tn">Full name</label><input id="tn" required></div>
+          <div><label for="tp">Mobile number</label><input id="tp" inputmode="numeric" maxlength="10" required placeholder="98XXXXXXXX"></div>
+        </div>
+        <label>What can you repair?</label>
+        <div class="chips">
+          <label><input type="checkbox" name="sk" value="AC"> AC</label>
+          <label><input type="checkbox" name="sk" value="Fridge"> Fridge</label>
+          <label><input type="checkbox" name="sk" value="Washing machine"> Washing machine</label>
+          <label><input type="checkbox" name="sk" value="Geyser"> Geyser</label>
+          <label><input type="checkbox" name="sk" value="Other"> Other</label>
+        </div>
+        <div class="row">
+          <div><label for="ta">Area you cover</label><input id="ta" required placeholder="Ward, tole or landmark"></div>
+          <div><label for="ty">Years of experience</label><input id="ty" type="number" min="0" max="50" value="2"></div>
+        </div>
+        <button class="btn" type="submit">Apply to join</button>
+      </form>
+      <div class="msg" id="tm" hidden></div>
+      <div class="jobs"><h3>Open jobs near you</h3><div id="jl"></div></div>
+    </div>
+  </div>
+</div></div>
+
+<section class="blk" id="prices"><div class="wrap">
+  <h2>Clear prices before work starts</h2>
+  <p class="sub">Starting prices. The technician confirms the final quotation at your door, and you agree before anything is opened.</p>
+  <ul class="price">
+    <li><span>AC servicing</span><b>from Rs 1,500</b></li>
+    <li><span>AC gas refill / repair</span><b>from Rs 2,500</b></li>
+    <li><span>Fridge repair</span><b>from Rs 1,200</b></li>
+    <li><span>Washing machine repair</span><b>from Rs 1,000</b></li>
+    <li><span>Geyser repair</span><b>from Rs 800</b></li>
+  </ul>
+</div></section>
+
+<section class="blk" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>Tell us the problem</h3><p>Pick the appliance, add your area and phone number.</p></li>
+    <li><h3>A technician confirms</h3><p>A verified technician calls you, visits, and gives a quotation.</p></li>
+    <li><h3>Pay after the job</h3><p>Pay by cash, eSewa or Khalti. Rate the visit. Free re-visit if it returns.</p></li>
+  </ol>
+</div></section>
+
+<section class="blk" id="fees"><div class="wrap">
+  <h2>For technicians: you keep 90%</h2>
+  <p class="sub">Micten earns only when you complete a job. No monthly fee. The first 2 months are commission-free.</p>
+  <div class="calc">
+    <label for="cv" style="margin-top:0">Job price (Rs)</label>
+    <input id="cv" type="number" min="0" value="1800">
+    <div class="out" style="margin-top:12px"><span>Micten fee (10%)</span><b id="cf"></b></div>
+    <div class="out"><span>You keep</span><b id="ck"></b></div>
+    <div class="out"><span>You keep during the first 2 months</span><b id="cp"></b></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Micten – verified technicians for home repairs in Nepal. Pay by cash, eSewa or Khalti. Prices shown are starting prices; the final price is agreed before work.</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rs=n=>"Rs "+Math.round(n).toLocaleString("en-IN");
+const okPh=p=>/^9[78]\d{8}$/.test(p);
+const sample=[{id:"MT-1041",svc:"AC servicing",area:"Apartment block, near the main chowk",when:"Tomorrow morning",price:1500},{id:"MT-1042",svc:"Washing machine repair",area:"Ward 4, near the school",when:"Today",price:1000}];
+let mine=[],applied=false,taken={};
+try{mine=JSON.parse(localStorage.getItem("micten_jobs")||"[]");applied=localStorage.getItem("micten_tech")==="1"}catch(e){}
+const save=()=>{try{localStorage.setItem("micten_jobs",JSON.stringify(mine))}catch(e){}};
+function say(el,t,cls){el.hidden=false;el.className="msg "+(cls||"");el.textContent=t}
+function role(r){document.querySelectorAll("[data-role]").forEach(b=>b.setAttribute("aria-selected",b.dataset.role===r));$("#cust").hidden=r!=="c";$("#tech").hidden=r!=="t"}
+document.querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>role(b.dataset.role));
+function render(){
+  const all=mine.concat(sample);
+  $("#jl").innerHTML=all.map(j=>`<div class="job"><div><b>${esc(j.svc)}</b><small>${esc(j.area)} · ${esc(j.when)}${j.price?" · from "+rs(j.price):""}</small></div><button class="btn sm" data-id="${esc(j.id)}" ${taken[j.id]?"disabled":""}>${taken[j.id]?"Accepted":"Accept"}</button></div>`).join("");
+  $("#jl").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    if(!applied){say($("#tm"),"Apply to join first, then you can accept jobs.","bad");$("#tn").focus();return}
+    const j=all.find(x=>x.id===b.dataset.id);taken[j.id]=1;render();
+    say($("#tm"),j.price?`Job accepted. Call the customer to confirm. When it is complete, Micten’s fee is ${rs(j.price*.1)} (10%), or Rs 0 during the first 2 months.`:"Job accepted. Call the customer to confirm and give a quotation.","ok")});
+}
+$("#bf").onsubmit=e=>{e.preventDefault();const f=e.target,m=$("#cm");
+  if(!f.ar.value.trim()){say(m,"Enter your area so we can find a technician nearby.","bad");f.ar.focus();return}
+  if(!okPh(f.ph.value.trim())){say(m,"Enter a 10-digit mobile number starting with 97 or 98.","bad");f.ph.focus();return}
+  const o=f.svc.selectedOptions[0],id="MT-"+(1100+mine.length+1);
+  mine.unshift({id,svc:o.text.split(" – ")[0],area:f.ar.value.trim(),when:f.wn.value,price:+o.dataset.p});save();render();
+  say(m,`Request ${id} received. A verified technician will call ${f.ph.value.trim()} to confirm the visit and give a quotation. You pay by ${f.py.value} after the job.`,"ok");f.reset()};
+$("#tf").onsubmit=e=>{e.preventDefault();const m=$("#tm");
+  if(!$("#tn").value.trim()||!$("#ta").value.trim()){say(m,"Enter your name and the area you cover.","bad");return}
+  if(!okPh($("#tp").value.trim())){say(m,"Enter a 10-digit mobile number starting with 97 or 98.","bad");$("#tp").focus();return}
+  if(!document.querySelector("[name=sk]:checked")){say(m,"Choose at least one thing you can repair.","bad");return}
+  applied=true;try{localStorage.setItem("micten_tech","1")}catch(x){}
+  say(m,`Thank you, ${$("#tn").value.trim()}. We will call you to check your ID and arrange a short trial job. You can accept open jobs below.`,"ok")};
+function calc(){const v=Math.max(0,+$("#cv").value||0);$("#cf").textContent=rs(v*.1);$("#ck").textContent=rs(v*.9);$("#cp").textContent=rs(v)}
+$("#cv").oninput=calc;calc();render();
+</script>
+</body>
+</html>
